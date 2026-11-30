@@ -72,7 +72,7 @@ markdown==3.11.4; python_version >= "3.11"
 moviepy==2.2.1; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
 mnemonic==0.21
 msoffcrypto-tool==6.1.0; python_version >= "3.11"
-narwhals==2.29.0; python_version >= "3.10"
+narwhals==2.30.0; python_version >= "3.10"
 nest-asyncio==1.6.0
 netCDF4==1.7.5.1.post1; python_version >= "3.11"
 nicegui==4.0.0; python_version >= "3.11"
