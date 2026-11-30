@@ -263,7 +263,7 @@ langchain==1.5.2; python_version >= "3.11"
 langchain-classic==1.1.0; python_version >= "3.11"
 seedir==0.5.1
 cel-python==0.5.0; python_version >= "3.10"
-pygwalker==0.5.0.3
+pygwalker==0.5.0.3; python_version >= "3.9"
 eth-hash==0.8.0; python_version >= "3.10"
 # apkutils depends on cryptography, which does not provide x86_64 macOS wheels anymore.
 apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
