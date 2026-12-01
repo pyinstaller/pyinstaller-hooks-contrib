@@ -8,8 +8,8 @@ backports.zoneinfo==0.2.1; python_version < "3.9"
 black==26.10.1; python_version >= "3.10"
 bokeh==3.10.2; python_version >= "3.12"
 boto==2.49.0
-boto3==1.44.3; python_version >= "3.10"
-botocore==1.44.3; python_version >= "3.10"
+boto3==1.44.15; python_version >= "3.10"
+botocore==1.44.15; python_version >= "3.10"
 branca==0.8.2
 cairocffi==1.7.1
 # On macOS, CairoSVG requires cairo installed via Homebrew; on arm64, the Homebrew is
@@ -28,7 +28,7 @@ cmocean==4.0.3
 compliance-checker==6.1.0; sys_platform != "win32" and python_version >= "3.10"
 # cryptography >= 49.0.0 does not provide x86_64 macOS wheels anymore
 cryptography==50.0.2; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine == "arm64")
-dash==4.5.1; python_version >= "3.10"
+dash==4.5.2; python_version >= "3.10"
 dash-bootstrap-components==2.0.4; python_version >= "3.9"
 dash-uploader==0.6.1
 dask[array,distributed,diagnostics]==2026.11.0; python_version >= "3.10"
@@ -55,44 +55,44 @@ geopandas==1.2.0; sys_platform != "win32" and python_version >= "3.11"
 google-api-python-client==2.202.0; python_version >= "3.10"
 grapheme==0.6.0
 graphql-query==1.4.0
-python-gitlab==8.6.0; python_version >= "3.10"
+python-gitlab==9.0.0; python_version >= "3.11"
 h5py==3.16.0; python_version >= "3.10"
 humanize==4.17.0; python_version >= "3.11"
 imageio==2.38.2; python_version >= "3.11"
 iminuit==2.33.0; python_version >= "3.9"
 iso639-lang==2.6.3; python_version >= "3.9"
 kaleido==1.5.2; python_version >= "3.9"
-keystoneauth1==5.19.0; python_version >= "3.11"
+keystoneauth1==5.20.0; python_version >= "3.11"
 langdetect==1.0.9
 mariadb==1.1.15; sys_platform != "darwin" and python_version >= "3.11"
-markdown==3.11.3; python_version >= "3.11"
+markdown==3.11.4; python_version >= "3.11"
 # MetPy is no longer runable with PyInstaller since matplotlib made pillow a dependency. See #395.
 # MetPy==1.2.0
 # moviepy depends on imageio-ffmpeg, which does not provide binary wheels for arm64 macOS
 moviepy==2.2.1; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
 mnemonic==0.21
 msoffcrypto-tool==6.1.0; python_version >= "3.11"
-narwhals==2.29.0; python_version >= "3.10"
+narwhals==2.30.0; python_version >= "3.10"
 nest-asyncio==1.6.0
 netCDF4==1.7.5.1.post1; python_version >= "3.11"
-nicegui==4.0.0; python_version >= "3.11"
+nicegui==4.1.0; python_version >= "3.11"
 # numba depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 numba==0.68.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 numcodecs==0.17.1; python_version >= "3.12"
 Office365-REST-Python-Client==3.3.1; python_version >= "3.9"
 openpyxl==3.1.5
-openstacksdk==4.24.0; python_version >= "3.11"
+openstacksdk==4.26.0; python_version >= "3.11"
 os-service-types==1.9.0; python_version >= "3.11"
-pandas==3.1.1; python_version >= "3.11"  # pyup: != 3.0.4  # yanked
-panel==1.10.1; python_version >= "3.12"
+pandas==3.1.2; python_version >= "3.11"  # pyup: != 3.0.4  # yanked
+panel==1.11.1; python_version >= "3.12"
 pandera==0.36.0; python_version >= "3.10"
 passlib==1.9.5; python_version >= "3.11"
 pendulum==3.3.0; python_version >= "3.10"
 phonenumbers==9.0.44
 pingouin==0.7.0; python_version >= "3.11"
 pinyin==0.4.0
-platformdirs==4.14.8; python_version >= "3.11"
-plotly==7.1.0
+platformdirs==4.14.9; python_version >= "3.11"
+plotly==7.2.0; python_version >= "3.10"
 plum-dispatch==2.10.1; python_version >= "3.10"
 procrastinate==3.12.0; python_version >= "3.11"
 publicsuffix2==2.20191221
@@ -105,12 +105,12 @@ pyexcelerate==0.13.0
 pyexcel_ods==0.6.0
 pygraphviz==2.0.4; python_version >= "3.10"
 pylibmagic==0.5.0; sys_platform != "win32"
-pylint==4.1.4; python_version >= "3.10"
+pylint==4.1.5; python_version >= "3.10"
 pymeshlab==2025.7.post1; python_version >= "3.10"
-pymupdf==2.1; python_version >= "3.11" and (sys_platform != "darwin" or platform_machine == "arm64")
+pymupdf==2.2; python_version >= "3.11" and (sys_platform != "darwin" or platform_machine == "arm64")
 pypdfium2==5.15.2
 pypemicro==0.1.11
-pyphen==0.18.1; python_version >= "3.10"
+pyphen==0.19.0; python_version >= "3.11"
 pyppeteer==2.0.0
 pyqtgraph==0.14.0; python_version >= "3.10"
 pyusb==1.3.1; python_version >= "3.9"
@@ -124,7 +124,7 @@ pystray==0.19.5
 pythonnet==3.2.1; python_version >= "3.11"
 pytokens==0.4.1
 pytz==2026.6
-pyvista==0.49.2; python_version >= "3.10"
+pyvista==0.49.3; python_version >= "3.10"
 pyzmq==27.3.0; python_version >= "3.9"
 PyQt5==5.15.11
 qtmodern==0.2.0
@@ -133,17 +133,17 @@ Rtree==1.4.1; python_version >= "3.9"
 sacremoses==0.2.0; python_version >= "3.9"
 # Remove after merging https://github.com/pyinstaller/pyinstaller/pull/6587
 scipy==1.18.1; python_version >= "3.12"
-sentry-sdk==3.0.0
+sentry-sdk==3.0.2
 # shotgun-api3 is currently incompatible with python >= 3.13...
 shotgun_api3==3.10.5; python_version >= "3.9" and python_version < "3.13"
-slixmpp==1.17.0; python_version >= "3.11"
-# spacy depends on thinc, which in turn depends on blis; contemporary versions of blis do not provide wheels for python 3.9 anymore, and fail to build from sdist.
-spacy==3.8.18; python_version >= "3.10" and python_version < "3.14"
+slixmpp==1.18.0; python_version >= "3.13"
+spacy==3.8.18; python_version >= "3.10"  # pyup: != 3.8.20  # yanked
 srsly==3.0.1; python_version >= "3.9"
 sv-ttk==2.6.1; python_version >= "3.9"
 swagger-spec-validator==3.0.4
 # tableauhyperapi 0.0.26516 and 0.0.26558 do not provide macOS wheels anymore...
-tableauhyperapi==0.0.26963; sys_platform != "darwin"
+# ... and starting with 0.0.27426, the Windows wheels are missing as well...
+tableauhyperapi==0.0.27426; sys_platform != "darwin" and sys_platform != "win32"
 # thinc depends on blis; contemporary versions of blis do not provide wheels for python 3.9 anymore, and fail to build from sdist.
 # The latest version of thinc itself (9.1.1) provides wheels only for python <= 3.12
 thinc==10.0.0; python_version >= "3.10" and python_version < "3.13"
@@ -169,7 +169,7 @@ trame-pvui==0.1.1; python_version >= "3.9"
 trame-quasar==0.2.1; python_version >= "3.9"
 trame-rca==2.12.0; python_version >= "3.10"
 trame-router==2.4.1; python_version >= "3.10"
-trame-server==4.1.2; python_version >= "3.10"
+trame-server==4.1.3; python_version >= "3.10"
 trame-simput==2.6.6; python_version >= "3.9"
 trame-tauri==1.0.2; python_version >= "3.9"
 trame-tweakpane==0.1.3; python_version >= "3.9"
@@ -182,7 +182,7 @@ trame-xterm==1.1.0; python_version >= "3.9"
 Twisted==26.10.0; python_version >= "3.10"
 tzdata==2026.6
 Unidecode==1.4.0
-urllib3-future==2.25.907
+urllib3-future==2.25.908
 uuid6==2025.0.1; python_version >= "3.9"
 vtk==9.7.2; python_version >= "3.10"
 # On macOS, weasyprint requires pango and glib installed via Homebrew; on arm64, the Homebrew is
@@ -222,8 +222,8 @@ minecraft-launcher-lib==8.0; python_version >= "3.10"
 scikit-learn==1.9.1; python_version >= "3.11"
 scikit-image==0.26.0; python_version >= "3.11"
 customtkinter==6.0.0
-fastmcp==4.2.5; python_version >= "3.11"
-fastparquet==2026.9.0; python_version >= "3.10"
+fastmcp==4.2.6; python_version >= "3.11"
+fastparquet==2026.11.0; python_version >= "3.11"
 # librosa depends on numba, which in turn depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 librosa==1.0.1; python_version >= "3.12" and (sys_platform != "darwin" or platform_machine == "arm64")
 sympy==1.14.0; python_version >= "3.9"
@@ -266,7 +266,7 @@ cel-python==0.5.0; python_version >= "3.10"
 pygwalker==0.5.0.1
 eth-hash==0.8.0; python_version >= "3.10"
 # apkutils depends on cryptography, which does not provide x86_64 macOS wheels anymore.
-apkutils==4.0.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
+apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 pypylon==26.10; python_version >= "3.9"
 python-pptx==1.0.2
 comtypes==1.5.0; sys_platform == "win32" and python_version >= "3.9"
@@ -321,7 +321,7 @@ pymediainfo==7.0.1; (sys_platform == "darwin" or sys_platform == "win32") and py
 
 # The required library can be installed with "brew install labstreaminglayer/tap/lsl" on macOS, or with "conda install liblsl" on any platform.
 # On Windows, the library is bundled with PyPI wheels.
-pylsl==1.18.7; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"
+pylsl==1.19.1; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"
 
 # PyTaskbar only runs on Windows
 PyTaskbar==0.1.1; sys_platform == "win32" and python_version >= "3.10"
