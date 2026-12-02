@@ -51,7 +51,7 @@ fiona==1.10.1; sys_platform != "win32"
 folium==1.0.0; python_version >= "3.11"
 frictionless==5.21.0; python_version >= "3.9"
 ffpyplayer==4.5.4; python_version >= "3.9"
-geopandas==1.2.0; sys_platform != "win32" and python_version >= "3.11"
+geopandas==1.2.1; sys_platform != "win32" and python_version >= "3.11"
 google-api-python-client==2.202.0; python_version >= "3.10"
 grapheme==0.6.0
 graphql-query==1.4.0
@@ -84,7 +84,7 @@ openpyxl==3.1.5
 openstacksdk==4.26.0; python_version >= "3.11"
 os-service-types==1.9.0; python_version >= "3.11"
 pandas==3.1.2; python_version >= "3.11"  # pyup: != 3.0.4  # yanked
-panel==1.11.1; python_version >= "3.12"
+panel==1.11.2; python_version >= "3.12"
 pandera==0.36.0; python_version >= "3.10"
 passlib==1.9.5; python_version >= "3.11"
 pendulum==3.3.0; python_version >= "3.10"
@@ -97,7 +97,7 @@ plum-dispatch==2.10.1; python_version >= "3.10"
 procrastinate==3.12.0; python_version >= "3.11"
 publicsuffix2==2.20191221
 pycparser==3.12; python_version >= "3.11"
-pycryptodome==4.6.0; python_version >= "3.9"
+pycryptodome==4.7.0; python_version >= "3.9"
 pycryptodomex==3.24.2
 pydicom==3.0.2; python_version >= "3.10"
 pyecharts==2.1.0
@@ -144,9 +144,7 @@ swagger-spec-validator==3.0.4
 # tableauhyperapi 0.0.26516 and 0.0.26558 do not provide macOS wheels anymore...
 # ... and starting with 0.0.27426, the Windows wheels are missing as well...
 tableauhyperapi==0.0.27426; sys_platform != "darwin" and sys_platform != "win32"
-# thinc depends on blis; contemporary versions of blis do not provide wheels for python 3.9 anymore, and fail to build from sdist.
-# The latest version of thinc itself (9.1.1) provides wheels only for python <= 3.12
-thinc==10.0.0; python_version >= "3.10" and python_version < "3.13"
+thinc==10.0.0; python_version >= "3.10"
 timezonefinder==9.2.0; python_version > "3.11"
 # tkinterdnd2 at the time of writing (0.6.2) does not provide x86_64 macOS library with support for Tcl 9, which is used by python.org and GHA python 3.14 for macOS.
 tkinterdnd2==0.7.0; python_version < "3.14" or sys_platform != "darwin" or platform_machine == "arm64"
@@ -182,7 +180,7 @@ trame-xterm==1.1.0; python_version >= "3.9"
 Twisted==26.10.0; python_version >= "3.10"
 tzdata==2026.6
 Unidecode==1.4.0
-urllib3-future==2.25.908
+urllib3-future==2.25.909
 uuid6==2025.0.1; python_version >= "3.9"
 vtk==9.7.2; python_version >= "3.10"
 # On macOS, weasyprint requires pango and glib installed via Homebrew; on arm64, the Homebrew is
@@ -192,7 +190,6 @@ web3==8.0.0; python_version >= "3.10"
 websockets==17.4; python_version >= "3.11"
 zeep==4.3.3; python_version >= "3.10"
 pypsexec==0.3.0
-# mimesis 12.x dropped support for python < 3.10
 mimesis==22.2.0; python_version >= "3.10"
 orjson==3.13.0; python_version >= "3.10"
 altair==6.3.0; python_version >= "3.11"
@@ -207,9 +204,9 @@ limits==5.8.0; python_version >= "3.10"
 # great-expectations depends on cryptography, which does not provide x86_64 macOS wheels anymore
 great-expectations==1.25.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 # Starting with tensorflow 2.17.0, macOS wheels are provided only for arm64 (x86_64 is deprecated).
-tensorflow==2.21.0; python_version >= "3.10" and python_version < "3.14" and (sys_platform != "darwin" or platform_machine == "arm64")
+tensorflow==2.22.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 # TensorRT wheels are platform-specific and typically require NVIDIA drivers/CUDA at runtime.
-tensorrt==11.5.0.63; (sys_platform == "linux" or sys_platform == "windows") and (python_version >= "3.10" and python_version < "3.14")
+tensorrt==11.5.0.63; (sys_platform == "linux" or sys_platform == "windows") and python_version >= "3.10"
 # pyshark depends on lxml which doesn't support Python 3.8 on macOS arm64
 pyshark==0.6; python_version >= "3.9" or (sys_platform != "darwin" or platform_machine != "arm64")
 opencv-python==5.1.0.95
@@ -232,8 +229,7 @@ mistune==3.4.0; python_version >= "3.10"
 pydantic==2.14.4; python_version >= "3.10"
 jsonschema==4.26.0; python_version >= "3.10"
 psutil==7.2.2
-# TODO: remove the python_version < "3.14" constraint next time litestar is updated!
-litestar==2.25.0; python_version < "3.14"
+litestar==2.25.0
 lingua-language-detector==2.2.0; python_version >= "3.12"
 opencc-python-reimplemented==0.1.7
 jieba==0.42.1
@@ -263,14 +259,14 @@ langchain==1.5.2; python_version >= "3.11"
 langchain-classic==1.1.0; python_version >= "3.11"
 seedir==0.5.1
 cel-python==0.5.0; python_version >= "3.10"
-pygwalker==0.5.0.1
+pygwalker==0.5.0.3; python_version >= "3.9"
 eth-hash==0.8.0; python_version >= "3.10"
 # apkutils depends on cryptography, which does not provide x86_64 macOS wheels anymore.
 apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 pypylon==26.10; python_version >= "3.9"
 python-pptx==1.0.2
 comtypes==1.5.0; sys_platform == "win32" and python_version >= "3.9"
-opentelemetry-sdk==1.45.2; python_version >= "3.10"
+opentelemetry-sdk==1.45.3; python_version >= "3.10"
 xarray==2026.9.0; python_version >= "3.11"
 tables==3.11.1; python_version >= "3.11"
 schwifty==2026.11.4; python_version >= "3.11"
