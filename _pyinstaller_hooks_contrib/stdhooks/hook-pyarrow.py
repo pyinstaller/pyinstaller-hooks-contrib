@@ -12,8 +12,14 @@
 
 # Hook for https://pypi.org/project/pyarrow/
 
-from PyInstaller.utils.hooks import collect_submodules, collect_data_files, collect_dynamic_libs
+from PyInstaller import compat
+from PyInstaller.utils.hooks import collect_submodules, collect_data_files, collect_dynamic_libs, is_module_satisfies
 
 hiddenimports = collect_submodules('pyarrow', filter=lambda x: "tests" not in x)
 datas = collect_data_files('pyarrow')
 binaries = collect_dynamic_libs('pyarrow')
+
+if compat.is_win and is_module_satisfies('pyarrow >= 20.0.0'):
+    if is_module_satisfies('PyInstaller >= 5.6'):
+        from PyInstaller.utils.hooks import collect_delvewheel_libs_directory
+        datas, binaries = collect_delvewheel_libs_directory("pyarrow", datas=datas, binaries=binaries)

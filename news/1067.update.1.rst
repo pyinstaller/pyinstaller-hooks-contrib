@@ -1,0 +1,2 @@
+Update ``pyarrow`` hook to explicitly collect the DLLs from the ``pyarrow.libs``
+directory that was introduced in ``pyarrow`` v20.0.0.
