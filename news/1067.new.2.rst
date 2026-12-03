@@ -1,0 +1,4 @@
+Add ``vtkmodules`` hook to explicitly collect the ``msvcp140-{...}.dll``
+from the ``vtk.libs`` directory. Collection of remaining DLLs from that
+directory continues to depend on binary dependency analysis of collected
+extension modules from ``vtkmodules``.
