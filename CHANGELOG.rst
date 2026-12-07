@@ -1,3 +1,56 @@
+2026.11 (2026-12-07)
+--------------------
+
+New hooks
+~~~~~~~~~
+
+* Add ``vtkmodules`` hook to explicitly collect the ``msvcp140-{...}.dll``
+  from the ``vtk.libs`` directory. Collection of remaining DLLs from that
+  directory continues to depend on binary dependency analysis of collected
+  extension modules from ``vtkmodules``. (`#1067
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1067>`_)
+* Add hook for ``ml_dtypes`` to explicitly collect the DLLs from
+  ``ml_dtypes.libs`` directory that was introduced in ``ml-dtypes`` v0.6.0.
+  (`#1067
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1067>`_)
+* Add hook for ``optree`` to explicitly collect the DLLs from ``optree.libs``
+  directory that was introduced in ``optree`` v0.20.0. (`#1067
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1067>`_)
+* Add hooks for ``openstacksdk`` (imported as ``openstack``), ``keystoneauth1``
+  and
+  ``os_service_types``. These collect the distribution metadata that ``pbr``
+  reads
+  at import time, the data files that ``openstack.config`` (including its
+  vendor
+  profiles) and ``os_service_types`` load at run-time, and the service proxies
+  and
+  stevedore auth plugins that are resolved by name and are therefore invisible
+  to
+  static analysis. (`#1063
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1063>`_)
+* Add run-time hook for ``choreographer`` to intercept and divert the attempt
+  to execute ``choreographer/browsers/_unix_pipe_chromium_wrapper.py`` via
+  ``sys.executable`` on non-Windows systems. Fixes endless process spawn
+  loop when using ``kaleido`` (which in turn uses ``choreographer``) on
+  non-Windows systems. (`#1065
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1065>`_)
+
+
+Updated hooks
+~~~~~~~~~~~~~
+
+* Update ``pyarrow`` hook to explicitly collect the DLLs from the
+  ``pyarrow.libs``
+  directory that was introduced in ``pyarrow`` v20.0.0. (`#1067
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1067>`_)
+* Update ``sentry`` hook for compatibility with ``sentry-sdk`` 3.0.0. (`#1064
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1064>`_)
+* Update ``traitlets`` run-time hook for better compatibility with contemporary
+  versions of the package; the internal method that the hook is trying to
+  override has been gone since ``traitlets`` v5.10.0. (`#1067
+  <https://github.com/pyinstaller/pyinstaller-hooks-contrib/issues/1067>`_)
+
+
 2026.10 (2026-11-10)
 --------------------
 

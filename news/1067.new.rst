@@ -1,2 +1,0 @@
-Add hook for ``ml_dtypes`` to explicitly collect the DLLs from
-``ml_dtypes.libs`` directory that was introduced in ``ml-dtypes`` v0.6.0.

@@ -1,2 +1,0 @@
-Add hook for ``optree`` to explicitly collect the DLLs from ``optree.libs``
-directory that was introduced in ``optree`` v0.20.0.

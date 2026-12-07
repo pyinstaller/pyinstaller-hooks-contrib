@@ -1,3 +1,0 @@
-Update ``traitlets`` run-time hook for better compatibility with contemporary
-versions of the package; the internal method that the hook is trying to
-override has been gone since ``traitlets`` v5.10.0.
