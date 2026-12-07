@@ -5,11 +5,11 @@ av==19.0.2; python_version >= "3.12"
 adbutils==2.12.0; sys_platform != "darwin" or platform_machine != "arm64"
 APScheduler==3.11.3
 backports.zoneinfo==0.2.1; python_version < "3.9"
-black==26.10.1; python_version >= "3.10"
+black==26.12.0; python_version >= "3.11"
 bokeh==3.10.2; python_version >= "3.12"
 boto==2.49.0
-boto3==1.44.15; python_version >= "3.10"
-botocore==1.44.15; python_version >= "3.10"
+boto3==1.44.19; python_version >= "3.10"
+botocore==1.44.19; python_version >= "3.10"
 branca==0.8.2
 cairocffi==1.7.1
 # On macOS, CairoSVG requires cairo installed via Homebrew; on arm64, the Homebrew is
@@ -27,7 +27,7 @@ cmocean==4.0.3
 # compliance-checker requires cf-units, so same constraints apply.
 compliance-checker==6.1.0; sys_platform != "win32" and python_version >= "3.10"
 # cryptography >= 49.0.0 does not provide x86_64 macOS wheels anymore
-cryptography==50.0.2; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine == "arm64")
+cryptography==51.0.1; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine == "arm64")
 dash==4.5.2; python_version >= "3.10"
 dash-bootstrap-components==2.0.4; python_version >= "3.9"
 dash-uploader==0.6.1
@@ -52,10 +52,10 @@ folium==1.0.0; python_version >= "3.11"
 frictionless==5.21.0; python_version >= "3.9"
 ffpyplayer==4.5.4; python_version >= "3.9"
 geopandas==1.2.1; sys_platform != "win32" and python_version >= "3.11"
-google-api-python-client==2.202.0; python_version >= "3.10"
+google-api-python-client==2.203.0; python_version >= "3.10"
 grapheme==0.6.0
 graphql-query==1.4.0
-python-gitlab==9.0.0; python_version >= "3.11"
+python-gitlab==9.0.1; python_version >= "3.11"
 h5py==3.16.0; python_version >= "3.10"
 humanize==4.17.0; python_version >= "3.11"
 imageio==2.38.2; python_version >= "3.11"
@@ -86,9 +86,9 @@ os-service-types==1.9.0; python_version >= "3.11"
 pandas==3.1.2; python_version >= "3.11"  # pyup: != 3.0.4  # yanked
 panel==1.11.2; python_version >= "3.12"
 pandera==0.36.0; python_version >= "3.10"
-passlib==1.9.5; python_version >= "3.11"
+passlib==1.9.6; python_version >= "3.11"
 pendulum==3.3.0; python_version >= "3.10"
-phonenumbers==9.0.44
+phonenumbers==9.0.45
 pingouin==0.7.0; python_version >= "3.11"
 pinyin==0.4.0
 platformdirs==4.14.9; python_version >= "3.11"
@@ -119,7 +119,7 @@ pyvjoy==1.0.1; sys_platform == "win32"
 pynng==0.9.0
 pynput==1.8.2
 # pymssql provides only x86_64 macOS wheels for python 3.9 and 3.10. But at the time of writing (v2.3.2), the universal2 wheels are broken on arm64 macOS as well.
-pymssql==2.4.6; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
+pymssql==2.4.7; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
 pystray==0.19.5
 pythonnet==3.2.1; python_version >= "3.11"
 pytokens==0.4.1
@@ -143,7 +143,7 @@ sv-ttk==2.6.1; python_version >= "3.9"
 swagger-spec-validator==3.0.4
 # tableauhyperapi 0.0.26516 and 0.0.26558 do not provide macOS wheels anymore...
 # ... and starting with 0.0.27426, the Windows wheels are missing as well...
-tableauhyperapi==0.0.27426; sys_platform != "darwin" and sys_platform != "win32"
+tableauhyperapi==0.0.27579; sys_platform != "darwin" and sys_platform != "win32"
 thinc==10.0.0; python_version >= "3.10"
 timezonefinder==9.2.0; python_version > "3.11"
 # tkinterdnd2 at the time of writing (0.6.2) does not provide x86_64 macOS library with support for Tcl 9, which is used by python.org and GHA python 3.14 for macOS.
@@ -174,7 +174,7 @@ trame-tweakpane==0.1.3; python_version >= "3.9"
 trame-vega==2.1.1; python_version >= "3.9"
 trame-vtk==2.11.17; python_version >= "3.10"
 trame-vtk3d==0.1.0; python_version >= "3.9"
-trame-vtklocal==1.8.1; python_version >= "3.10"
+trame-vtklocal==1.9.0; python_version >= "3.10"
 trame-vuetify==3.3.0; python_version >= "3.10"
 trame-xterm==1.1.0; python_version >= "3.9"
 Twisted==26.10.0; python_version >= "3.10"
@@ -192,7 +192,7 @@ zeep==4.3.3; python_version >= "3.10"
 pypsexec==0.3.0
 mimesis==22.2.0; python_version >= "3.10"
 orjson==3.13.0; python_version >= "3.10"
-altair==6.3.0; python_version >= "3.11"
+altair==6.4.0; python_version >= "3.11"
 shapely==2.2.0; python_version >= "3.11"
 lark==1.3.1
 python-stdnum==2.2
@@ -219,7 +219,7 @@ minecraft-launcher-lib==8.0; python_version >= "3.10"
 scikit-learn==1.9.1; python_version >= "3.11"
 scikit-image==0.26.0; python_version >= "3.11"
 customtkinter==6.0.0
-fastmcp==4.2.6; python_version >= "3.11"
+fastmcp==4.2.7; python_version >= "3.11"
 fastparquet==2026.11.0; python_version >= "3.11"
 # librosa depends on numba, which in turn depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 librosa==1.0.1; python_version >= "3.12" and (sys_platform != "darwin" or platform_machine == "arm64")
@@ -247,7 +247,7 @@ sudachidict-small==20261015; python_version >= "3.10"
 sudachidict-full==20261015; python_version >= "3.10"
 wxPython==4.3.2; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"  # PyPI provides binary wheels for Windows and macOS
 laonlp==1.3.0; python_version >= "3.9"
-pythainlp==5.4.0; python_version >= "3.9"
+pythainlp==5.4.1; python_version >= "3.10"
 gmsh==4.15.2
 sspilib==0.6.0; python_version >= "3.10"
 rlp==5.0.0; python_version >= "3.10"
@@ -266,8 +266,8 @@ apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platf
 pypylon==26.10; python_version >= "3.9"
 python-pptx==1.0.2
 comtypes==1.5.0; sys_platform == "win32" and python_version >= "3.9"
-opentelemetry-sdk==1.45.3; python_version >= "3.10"
-xarray==2026.9.0; python_version >= "3.11"
+opentelemetry-sdk==1.46.1; python_version >= "3.10"
+xarray==2026.12.0; python_version >= "3.12"
 tables==3.11.1; python_version >= "3.11"
 schwifty==2026.11.4; python_version >= "3.11"
 patool==4.1.0; python_version >= "3.12"
@@ -317,7 +317,7 @@ pymediainfo==7.0.1; (sys_platform == "darwin" or sys_platform == "win32") and py
 
 # The required library can be installed with "brew install labstreaminglayer/tap/lsl" on macOS, or with "conda install liblsl" on any platform.
 # On Windows, the library is bundled with PyPI wheels.
-pylsl==1.19.1; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"
+pylsl==1.20.1; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"
 
 # PyTaskbar only runs on Windows
 PyTaskbar==0.1.1; sys_platform == "win32" and python_version >= "3.10"
