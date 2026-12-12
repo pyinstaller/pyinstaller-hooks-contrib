@@ -1,0 +1,1 @@
+Add a hook for ``pyogrio`` to collect hidden imports and bundled GDAL and PROJ data.
