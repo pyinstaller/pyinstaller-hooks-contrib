@@ -35,6 +35,17 @@ def test_webrtcvad(pyi_builder):
     )
 
 
+@importorskip('pyogrio')
+def test_pyogrio(pyi_builder):
+    pyi_builder.test_source(
+        """
+        import pyogrio
+        info = pyogrio.read_info(b'{"type":"FeatureCollection","features":[]}')
+        assert info['driver'] == 'GeoJSON'
+        """
+    )
+
+
 @importorskip('fiona')
 def test_fiona(pyi_builder):
     pyi_builder.test_source(
