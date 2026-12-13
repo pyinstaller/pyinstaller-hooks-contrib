@@ -3777,9 +3777,9 @@ def test_marimo_asgi_app(pyi_builder, tmp_path):
                         assert response.status == 200
                         assert b"<html" in response.read().lower()
                     break
-                except urllib.error.URLError as exc:
-                    if isinstance(exc, urllib.error.HTTPError):
-                        raise
+                except urllib.error.HTTPError:
+                    raise
+                except urllib.error.URLError:
                     time.sleep(0.1)
             else:
                 raise RuntimeError("Server did not start!")
