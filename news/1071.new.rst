@@ -1,0 +1,1 @@
+Add a hook for ``rasterio`` to collect hidden imports, GDAL and PROJ data, and bundled Windows DLLs.

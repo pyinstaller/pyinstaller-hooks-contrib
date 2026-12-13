@@ -46,6 +46,19 @@ def test_pyogrio(pyi_builder):
     )
 
 
+@importorskip('rasterio')
+def test_rasterio(pyi_builder):
+    pyi_builder.test_source(
+        """
+        import rasterio
+
+        with rasterio.Env() as env:
+            assert 'GTiff' in env.drivers()
+            assert rasterio.CRS.from_epsg(4326).is_geographic
+        """
+    )
+
+
 @importorskip('fiona')
 def test_fiona(pyi_builder):
     pyi_builder.test_source(
