@@ -1,0 +1,2 @@
+Add hook for ``marimo`` to collect its data files (web frontend), distribution
+metadata, and dynamically imported ``pymdownx`` markdown extensions.
