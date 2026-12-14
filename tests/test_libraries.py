@@ -3806,7 +3806,11 @@ def test_magika(pyi_builder):
         from magika import Magika
 
         # Magika loads its ONNX model and configuration from package data files.
-        code = b"import os\\n\\n\\ndef main():\\n    for name in os.listdir('.'):\\n        print(name)\\n\\n\\nmain()\\n"
+        code = (
+            b"import os\\n\\n\\n"
+            b"def main():\\n    for name in os.listdir('.'):\\n        print(name)\\n\\n\\n"
+            b"main()\\n"
+        )
         result = Magika().identify_bytes(code)
         assert result.ok
         assert str(result.output.label) == 'python', result.output.label
