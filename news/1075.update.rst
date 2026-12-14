@@ -1,0 +1,3 @@
+Update hook for ``fsspec`` to collect all protocol modules that are
+available in the build environment instead of just those that are part
+of the ``fsspec`` package.
