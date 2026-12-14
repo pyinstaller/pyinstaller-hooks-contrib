@@ -119,22 +119,11 @@ jobs:
           sudo apt-get install -y libeccodes0
 
       - name: Install brew dependencies
-        if: startsWith(matrix.os, 'macos')
+        if: ${{ startsWith(matrix.os, 'macos') && !endsWith(matrix.os, '-intel') }}
         run: |
-          # `pkg-config` is deprecated and superseded by `pkgconf`, but it is still pre-installed on the GitHub Actions
-          # runner. This leads to `brew link` errors when `pkgconf` is installed as part of dependencies. So for now,
-          # manually remove `pkg-config` (and specifically, the problematic `pkg-config@0.29.2`).
-          brew uninstall pkg-config || :
-          brew uninstall pkg-config@0.29.2 || :
-          # At the time of writing (end of August 2025), GHA macOS runner images started to pin CMake 3.31.6 via custom
-          # tap due to CMake 4.0 not being fully backwards compatible. However, this seems to be preventing us from
-          # installing `lsl`, which errors out with:
-          # Error: cmake is already installed from local/pinned!
-          # Please `brew uninstall cmake` first."
-          brew uninstall cmake || :
-          # Install cairo dependencies.
+          # Install cairo (dependency of cairosvg).
           brew install cairo
-          # Install pango dependencies (weasyprint hook).
+          # Install pango (dependency of weasyprint).
           brew install pango
           # Install libdiscid (dependency of discid python package).
           brew install libdiscid
@@ -143,7 +132,8 @@ jobs:
           # This one is required by eccodes. Binary wheels with bundled eccodes library are provided for macOS 13+,
           # but we install system package to ensure that the bundled copy is properly collected and used at run-time.
           brew install eccodes
-          # Requires by pygraphviz
+          # Required by older versions of pygraphviz; contemporary versions provide their own binaries, and we install
+          # system version for interference check.
           brew install graphviz
 
           # On arm64 macOS runners, Homebrew is installed in /opt/homebrew instead of /usr/local prefix, and
