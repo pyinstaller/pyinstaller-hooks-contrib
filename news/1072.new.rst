@@ -1,0 +1,1 @@
+Add hook for ``magika`` to collect its data files (ONNX model and configuration).
