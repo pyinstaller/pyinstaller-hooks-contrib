@@ -372,6 +372,14 @@ def test_ultralytics_yolo(pyi_builder):
     """)
 
 
+# Basic import test for onnxruntime
+@importorskip('onnxruntime')
+def test_onnxruntime(pyi_builder):
+    pyi_builder.test_source("""
+        import onnxruntime
+    """)
+
+
 # Basic inference test with ONNX Runtime (as well as model export with ONNX + Torch).
 @importorskip('onnxruntime')
 @importorskip('onnx')
