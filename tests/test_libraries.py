@@ -3798,3 +3798,16 @@ def test_marimo_asgi_app(pyi_builder, tmp_path):
             server.should_exit = True
             thread.join(timeout=10)
     """, app_args=[str(notebook_file)])
+
+
+@importorskip("magika")
+def test_magika(pyi_builder):
+    pyi_builder.test_source("""
+        from magika import Magika
+
+        # Magika loads its ONNX model and configuration from package data files.
+        code = b"import os\\n\\n\\ndef main():\\n    for name in os.listdir('.'):\\n        print(name)\\n\\n\\nmain()\\n"
+        result = Magika().identify_bytes(code)
+        assert result.ok
+        assert str(result.output.label) == 'python', result.output.label
+""")
