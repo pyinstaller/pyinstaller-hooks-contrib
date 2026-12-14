@@ -3730,3 +3730,71 @@ def test_os_service_types(pyi_builder):
         service_types = os_service_types.ServiceTypes()
         assert service_types.get_service_type('compute') == 'compute'
 """)
+
+
+@importorskip("marimo")
+def test_marimo_markdown(pyi_builder):
+    pyi_builder.test_source("""
+        import marimo as mo
+
+        # marimo passes pymdownx extensions to markdown by name, so they are
+        # imported dynamically.
+        html = mo.md("```python\\nx = 1\\n```\\n\\n- [x] done").text
+        assert 'codehilite' in html
+        assert 'task-list' in html
+""")
+
+
+@importorskip("marimo")
+def test_marimo_asgi_app(pyi_builder, tmp_path):
+    notebook_file = tmp_path / "notebook.py"
+    notebook_file.write_text(
+        "import marimo\n"
+        "app = marimo.App()\n"
+        "\n"
+        "@app.cell\n"
+        "def _():\n"
+        "    return\n"
+    )
+
+    pyi_builder.test_source("""
+        import socket
+        import sys
+        import threading
+        import time
+        import urllib.error
+        import urllib.request
+
+        import marimo
+        import uvicorn
+
+        notebook_file = sys.argv[1]
+
+        # Serving a notebook requires the frontend files from marimo/_static.
+        app = marimo.create_asgi_app().with_app(path="", root=notebook_file).build()
+
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+
+        server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+        thread = threading.Thread(target=server.run, daemon=True)
+        thread.start()
+
+        try:
+            for _ in range(100):
+                try:
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=5) as response:
+                        assert response.status == 200
+                        assert b"<html" in response.read().lower()
+                    break
+                except urllib.error.HTTPError:
+                    raise
+                except urllib.error.URLError:
+                    time.sleep(0.1)
+            else:
+                raise RuntimeError("Server did not start!")
+        finally:
+            server.should_exit = True
+            thread.join(timeout=10)
+    """, app_args=[str(notebook_file)])
