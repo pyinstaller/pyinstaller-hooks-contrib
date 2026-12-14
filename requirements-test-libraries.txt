@@ -65,6 +65,7 @@ kaleido==1.5.2; python_version >= "3.9"
 keystoneauth1==5.20.0; python_version >= "3.11"
 langdetect==1.0.9
 magika==1.0.3; python_version >= "3.9"
+litellm==1.113.4; python_version >= "3.10"
 mariadb==1.1.15; sys_platform != "darwin" and python_version >= "3.11"
 marimo==0.26.1; python_version >= "3.11"
 markdown==3.11.4; python_version >= "3.11"

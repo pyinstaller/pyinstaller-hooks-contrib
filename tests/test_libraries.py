@@ -3815,3 +3815,13 @@ def test_magika(pyi_builder):
         assert result.ok
         assert str(result.output.label) == 'python', result.output.label
 """)
+
+
+@importorskip("litellm")
+def test_litellm(pyi_builder):
+    pyi_builder.test_source("""
+        import litellm
+
+        # Model information comes from the bundled model cost map (a JSON data file).
+        assert litellm.get_max_tokens("gpt-4o") > 0
+""")
