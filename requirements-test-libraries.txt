@@ -1,6 +1,6 @@
 # ------------------ LIBRARIES ------------------ #
 # TODO: Add most of the libraries we have hooks for, and write tests
-av==19.0.2; python_version >= "3.12"
+av==19.1.0; python_version >= "3.12"
 # adbutils does not provide arm64 macOS wheels.
 adbutils==2.12.0; sys_platform != "darwin" or platform_machine != "arm64"
 APScheduler==3.11.3
@@ -8,8 +8,8 @@ backports.zoneinfo==0.2.1; python_version < "3.9"
 black==26.12.0; python_version >= "3.11"
 bokeh==3.10.2; python_version >= "3.12"
 boto==2.49.0
-boto3==1.44.19; python_version >= "3.10"
-botocore==1.44.19; python_version >= "3.10"
+boto3==1.44.23; python_version >= "3.10"
+botocore==1.44.23; python_version >= "3.10"
 branca==0.8.2
 cairocffi==1.7.1
 # On macOS, CairoSVG requires cairo installed via Homebrew; on arm64, the Homebrew is
@@ -52,7 +52,7 @@ folium==1.0.0; python_version >= "3.11"
 frictionless==5.21.0; python_version >= "3.9"
 ffpyplayer==4.5.4; python_version >= "3.9"
 geopandas==1.2.1; sys_platform != "win32" and python_version >= "3.11"
-google-api-python-client==2.203.0; python_version >= "3.10"
+google-api-python-client==2.204.1; python_version >= "3.10"
 grapheme==0.6.0
 graphql-query==1.4.0
 python-gitlab==9.0.1; python_version >= "3.11"
@@ -74,11 +74,11 @@ markdown==3.11.4; python_version >= "3.11"
 # moviepy depends on imageio-ffmpeg, which does not provide binary wheels for arm64 macOS
 moviepy==2.2.1; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
 mnemonic==0.21
-msoffcrypto-tool==6.1.0; python_version >= "3.11"
-narwhals==2.30.0; python_version >= "3.10"
+msoffcrypto-tool==6.1.2; python_version >= "3.11"
+narwhals==2.31.0; python_version >= "3.11"
 nest-asyncio==1.6.0
 netCDF4==1.7.5.1.post1; python_version >= "3.11"
-nicegui==4.1.0; python_version >= "3.11"
+nicegui==4.2.0; python_version >= "3.11"
 # numba depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 numba==0.68.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 numcodecs==0.17.1; python_version >= "3.12"
@@ -94,13 +94,13 @@ pendulum==3.3.0; python_version >= "3.10"
 phonenumbers==9.0.45
 pingouin==0.7.0; python_version >= "3.11"
 pinyin==0.4.0
-platformdirs==4.14.9; python_version >= "3.11"
+platformdirs==4.15.0; python_version >= "3.11"
 plotly==7.2.0; python_version >= "3.10"
 plum-dispatch==2.10.1; python_version >= "3.10"
 procrastinate==3.12.0; python_version >= "3.11"
 publicsuffix2==2.20191221
 pycparser==3.12; python_version >= "3.11"
-pycryptodome==4.7.0; python_version >= "3.9"
+pycryptodome==4.8.0; python_version >= "3.9"
 pycryptodomex==3.24.2
 pydicom==3.0.2; python_version >= "3.10"
 pyecharts==2.1.0
@@ -108,7 +108,7 @@ pyexcelerate==0.13.0
 pyexcel_ods==0.6.0
 pygraphviz==2.0.4; python_version >= "3.10"
 pylibmagic==0.5.0; sys_platform != "win32"
-pylint==4.1.5; python_version >= "3.10"
+pylint==4.2.0; python_version >= "3.11"
 pymeshlab==2025.7.post1; python_version >= "3.10"
 pymupdf==2.2; python_version >= "3.11" and (sys_platform != "darwin" or platform_machine == "arm64")
 pyogrio==0.13.0; python_version >= "3.10"
@@ -123,7 +123,7 @@ pyvjoy==1.0.1; sys_platform == "win32"
 pynng==0.9.0
 pynput==1.8.2
 # pymssql provides only x86_64 macOS wheels for python 3.9 and 3.10. But at the time of writing (v2.3.2), the universal2 wheels are broken on arm64 macOS as well.
-pymssql==2.4.7; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
+pymssql==2.4.8; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine != "arm64")
 pystray==0.19.5
 pythonnet==3.2.1; python_version >= "3.11"
 pytokens==0.4.1
@@ -137,11 +137,11 @@ Rtree==1.4.1; python_version >= "3.9"
 sacremoses==0.2.0; python_version >= "3.9"
 # Remove after merging https://github.com/pyinstaller/pyinstaller/pull/6587
 scipy==1.18.1; python_version >= "3.12"
-sentry-sdk==3.0.2
+sentry-sdk==3.1.0
 # shotgun-api3 is currently incompatible with python >= 3.13...
 shotgun_api3==3.10.5; python_version >= "3.9" and python_version < "3.13"
 slixmpp==1.18.0; python_version >= "3.13"
-spacy==3.8.18; python_version >= "3.10"  # pyup: != 3.8.20  # yanked
+spacy==3.8.21; python_version >= "3.10"  # pyup: != 3.8.20  # yanked
 srsly==3.0.1; python_version >= "3.9"
 sv-ttk==2.6.1; python_version >= "3.9"
 swagger-spec-validator==3.0.4
@@ -153,7 +153,7 @@ timezonefinder==9.2.0; python_version > "3.11"
 # tkinterdnd2 at the time of writing (0.6.2) does not provide x86_64 macOS library with support for Tcl 9, which is used by python.org and GHA python 3.14 for macOS.
 tkinterdnd2==0.7.0; python_version < "3.14" or sys_platform != "darwin" or platform_machine == "arm64"
 trame==4.0.0; python_version >= "3.10"
-trame-client==4.1.4; python_version >= "3.10"
+trame-client==4.1.5; python_version >= "3.10"
 trame-code==1.3.0; python_version >= "3.10"
 trame-components==2.5.0; python_version >= "3.9"
 trame-datagrid==0.2.2; python_version >= "3.9"
@@ -184,7 +184,7 @@ trame-xterm==1.1.0; python_version >= "3.9"
 Twisted==26.10.0; python_version >= "3.10"
 tzdata==2026.6
 Unidecode==1.4.0
-urllib3-future==2.25.909
+urllib3-future==2.25.911
 uuid6==2025.0.1; python_version >= "3.9"
 vtk==9.7.2; python_version >= "3.10"
 # On macOS, weasyprint requires pango and glib installed via Homebrew; on arm64, the Homebrew is
@@ -192,7 +192,7 @@ vtk==9.7.2; python_version >= "3.10"
 weasyprint==70.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine != "arm64")
 web3==8.0.0; python_version >= "3.10"
 websockets==17.4; python_version >= "3.11"
-zeep==4.3.3; python_version >= "3.10"
+zeep==5.0.0; python_version >= "3.11"
 pypsexec==0.3.0
 mimesis==22.2.0; python_version >= "3.10"
 orjson==3.13.0; python_version >= "3.10"
@@ -220,13 +220,13 @@ spiceypy==8.4.0; python_version >= "3.10"
 exchangelib==5.6.0; python_version >= "3.10"
 NBT==1.5.1
 minecraft-launcher-lib==8.0; python_version >= "3.10"
-scikit-learn==1.9.1; python_version >= "3.11"
+scikit-learn==1.10.0; python_version >= "3.12"
 scikit-image==0.26.0; python_version >= "3.11"
 customtkinter==6.0.0
-fastmcp==4.2.7; python_version >= "3.11"
+fastmcp==4.2.9; python_version >= "3.11"
 fastparquet==2026.11.0; python_version >= "3.11"
 # librosa depends on numba, which in turn depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
-librosa==1.0.1; python_version >= "3.12" and (sys_platform != "darwin" or platform_machine == "arm64")
+librosa==1.1.0; python_version >= "3.13" and (sys_platform != "darwin" or platform_machine == "arm64")
 sympy==1.14.0; python_version >= "3.9"
 xyzservices==2026.9.1
 mistune==3.4.0; python_version >= "3.10"
@@ -259,11 +259,11 @@ eth-rlp==3.0.0; python_version >= "3.10"
 z3c.rml==5.2; python_version >= "3.10"
 freetype-py==2.5.1
 vaderSentiment==3.3.2
-langchain==1.5.2; python_version >= "3.11"
+langchain==1.6.0; python_version >= "3.11"
 langchain-classic==1.1.0; python_version >= "3.11"
 seedir==0.5.1
 cel-python==0.5.0; python_version >= "3.10"
-pygwalker==0.5.0.3; python_version >= "3.9"
+pygwalker==0.5.0.5; python_version >= "3.9"
 eth-hash==0.8.0; python_version >= "3.10"
 # apkutils depends on cryptography, which does not provide x86_64 macOS wheels anymore.
 apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
@@ -287,7 +287,7 @@ intake==2.0.9; python_version >= "3.10"
 h3==4.5.1; python_version >= "3.10"
 selectolax==1.0.2; python_version >= "3.9"
 ruamel.yaml.string==0.1.1
-niquests==3.21.3; python_version >= "3.9"
+niquests==3.21.5; python_version >= "3.9"
 emoji==2.16.0
 # At the time of writing, tkinterweb-tkhtml does not provide Tcl9 builds, which is used by GHA python 3.14 on Windows and macOS
 tkinterweb[recommended]==4.25.5; python_version < "3.14" or sys_platform == "linux"
@@ -295,7 +295,7 @@ tkinterweb-tkhtml==2.3.0; python_version < "3.14" or sys_platform == "linux"
 tkinterweb-tkhtml-extras==1.5.0; python_version < "3.14" or sys_platform == "linux"
 pandas_flavor==0.8.1; python_version >= "3.10"
 # globus-sdk depends on cryptography, which does not provide x86_64 macOS wheels anymore.
-globus-sdk==4.10.0; python_version >= "3.9" and (sys_platform != "darwin" or platform_machine == "arm64")
+globus-sdk==4.11.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 adbc-driver-manager==1.13.0; python_version >= "3.11"
 py-ecc==8.0.0
 
@@ -308,7 +308,7 @@ dbus-fast==5.2.0; sys_platform == "linux" and python_version >= "3.11"
 pyenchant==3.3.0; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.9"
 
 # uvloop does not currently support Windows.
-uvloop==0.23.0; sys_platform != "win32"
+uvloop==0.24.0; sys_platform != "win32" and python_version >= "3.9"
 
 # pydivert only runs on Windows
 pydivert==4.0.1; sys_platform == "win32" and python_version >= "3.10"
