@@ -12,7 +12,7 @@
 
 import os
 
-from PyInstaller.utils.hooks import collect_data_files, copy_metadata
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
 
 # Collect default icon from `resources`, and license/readme file from  `toga_winforms/libs/WebView2`. Use the same call
 # to also collect bundled WebView2 DLLs from `toga_winforms/libs/WebView2`.
@@ -39,8 +39,6 @@ datas = collect_data_files('toga_winforms', includes=include_patterns)
 # Collect metadata so that the backend can be discovered via `toga.backends` entry-point.
 datas += copy_metadata("toga-winforms")
 
-# Starting with version 0.5.4, toga tries to determine the path to "resources" directory directly from the `__file__`
-# attribute of the `resources` submodule of a given factory module, whereas previous versions used the `__file__`
-# attribute of the factory module itself. Therefore, we now need a hidden import for the `resources` submodule, to
-# ensure that it is collected and treated as a regular package (rather than a namespace one) at run-time.
-hiddenimports = ['toga_winforms.resources']
+# Starting with version 0.6.0, we need to collect all submodules; in previous versions, these modules were explicitly
+# imported via now-removed `toga_winforms.factory` module.
+hiddenimports = collect_submodules('toga_winforms')
