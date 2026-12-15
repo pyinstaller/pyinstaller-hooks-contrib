@@ -1,0 +1,2 @@
+Update ``toga`` backend hooks (``toga_cocoa``, ``toga_gtk``, and ``toga_winforms``)
+to fix compatibility with ``toga`` 0.6.0 and later.

@@ -25,8 +25,7 @@ class TestApp(toga.App):
         print("Building application UI...", file=sys.stderr)
 
         # Create simple UI with label and a button
-        box = toga.Box()
-        box.style.update(direction=toga.style.pack.COLUMN, padding=10)
+        box = toga.Box(direction=toga.style.pack.COLUMN)
 
         label = toga.Label("Hello world!", style=toga.style.pack.Pack(text_align=toga.style.pack.CENTER))
         box.add(label)

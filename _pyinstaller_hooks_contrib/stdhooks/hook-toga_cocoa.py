@@ -10,7 +10,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # ------------------------------------------------------------------
 
-from PyInstaller.utils.hooks import collect_data_files, copy_metadata
+from PyInstaller.utils.hooks import collect_data_files, collect_submodules, copy_metadata
 
 # Collect icons from `resources`.
 datas = collect_data_files('toga_cocoa')
@@ -18,8 +18,6 @@ datas = collect_data_files('toga_cocoa')
 # Collect metadata so that the backend can be discovered via `toga.backends` entry-point.
 datas += copy_metadata("toga-cocoa")
 
-# Starting with version 0.5.4, toga tries to determine the path to "resources" directory directly from the `__file__`
-# attribute of the `resources` submodule of a given factory module, whereas previous versions used the `__file__`
-# attribute of the factory module itself. Therefore, we now need a hidden import for the `resources` submodule, to
-# ensure that it is collected and treated as a regular package (rather than a namespace one) at run-time.
-hiddenimports = ['toga_cocoa.resources']
+# Starting with version 0.6.0, we need to collect all submodules; in previous versions, these modules were explicitly
+# imported via now-removed `toga_cocoa.factory` module.
+hiddenimports = collect_submodules('toga_cocoa')
