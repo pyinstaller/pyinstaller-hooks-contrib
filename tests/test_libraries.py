@@ -3825,3 +3825,17 @@ def test_litellm(pyi_builder):
         # Model information comes from the bundled model cost map (a JSON data file).
         assert litellm.get_max_tokens("gpt-4o") > 0
 """)
+
+
+
+@importorskip
+
+@importorskip("pyfiglet")
+def test_pyfiglet(pyi_builder):
+    pyi_builder.test_source("""
+        import pyfiglet
+
+        # Fonts are data files in the `pyfiglet/fonts` directory, loaded via `importlib.resources`.
+        assert pyfiglet.figlet_format("Hi", font="slant").strip()
+        assert "standard" in pyfiglet.FigletFont.getFonts()
+""")
