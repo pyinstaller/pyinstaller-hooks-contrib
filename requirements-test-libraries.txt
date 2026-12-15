@@ -194,7 +194,7 @@ weasyprint==70.0; python_version >= "3.10" and sys_platform != "darwin"
 web3==8.0.0; python_version >= "3.10"
 websockets==17.4; python_version >= "3.11"
 zeep==5.0.0; python_version >= "3.11"
-pypsexec==0.3.0
+pypsexec==0.4.0; python_version >= "3.11"
 mimesis==22.2.0; python_version >= "3.10"
 orjson==3.13.0; python_version >= "3.10"
 altair==6.4.0; python_version >= "3.11"
