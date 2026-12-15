@@ -12,7 +12,8 @@
 
 from PyInstaller.utils.hooks import collect_data_files
 
-# pyfiglet loads its fonts from `pyfiglet/fonts` via `importlib.resources`. The directory has no `__init__.py`,
-# so it is not picked up as a package; without the font files, `pyfiglet.figlet_format()` fails with
-# `ModuleNotFoundError: No module named 'pyfiglet.fonts'`.
+# pyfiglet loads its fonts from the `pyfiglet.fonts` package via `importlib.resources`, using the package name as a
+# string. Nothing imports `pyfiglet.fonts` directly, so it has to be added as a hidden import (otherwise it ends up as
+# a namespace package, which `importlib.resources` cannot handle under python 3.9); the font files are data files.
+hiddenimports = ['pyfiglet.fonts']
 datas = collect_data_files('pyfiglet')
