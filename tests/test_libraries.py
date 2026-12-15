@@ -3827,9 +3827,6 @@ def test_litellm(pyi_builder):
 """)
 
 
-
-@importorskip
-
 @importorskip("pyfiglet")
 def test_pyfiglet(pyi_builder):
     pyi_builder.test_source("""
