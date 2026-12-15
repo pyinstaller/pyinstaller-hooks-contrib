@@ -1340,7 +1340,12 @@ def test_pygraphviz_functional(pyi_builder, tmp_path):
 @importorskip("pypsexec")
 def test_pypsexec(pyi_builder):
     pyi_builder.test_source("""
-        from pypsexec.paexec import paexec_out_stream
+        try:
+            # pypsexec >= 0.4.0
+            from pypsexec._paexec import paexec_out_stream
+        except ImportError:
+            # earlier versions
+            from pypsexec.paexec import paexec_out_stream
         next(paexec_out_stream())
         """)
 
