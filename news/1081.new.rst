@@ -1,0 +1,1 @@
+Add hook for ``libsvm-official`` to collect its shared library, which is loaded via ``ctypes``.
