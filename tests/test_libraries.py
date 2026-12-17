@@ -3883,3 +3883,17 @@ def test_pyvis(pyi_builder, tmp_path):
             if cdn_resources == 'local':
                 assert os.listdir("lib")
     """, pyi_args=pyi_args, app_args=[str(tmp_path)])
+
+
+@importorskip("libsvm")
+def test_libsvm(pyi_builder):
+    pyi_builder.test_source("""
+        from libsvm.svmutil import svm_parameter, svm_predict, svm_problem, svm_train
+
+        # The shared library `libsvm/clib.<python-tag>.<ext>` is loaded via `ctypes.CDLL` when `libsvm.svm` is imported.
+        y = [1, -1, 1, -1]
+        x = [{1: 1, 2: 1}, {1: -1, 2: -1}, {1: 2, 2: 1}, {1: -2, 2: -1}]
+        model = svm_train(svm_problem(y, x), svm_parameter('-q'))
+        labels, _, _ = svm_predict(y, x, model, '-q')
+        assert labels == y
+""")
