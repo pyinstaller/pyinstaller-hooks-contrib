@@ -3849,3 +3849,30 @@ def test_xnat(pyi_builder):
         # Importing `xnat` imports `xnat.convert_xsd`, which reads the source of `xnat/header.py` at import time.
         import xnat
 """)
+
+
+@importorskip("pyvis")
+def test_pyvis(pyi_builder, tmp_path):
+    pyi_builder.test_source("""
+        import os
+        import sys
+
+        from pyvis.network import Network
+
+        # The HTML templates are loaded from `pyvis/templates`; with `cdn_resources='local'`, the JavaScript/CSS
+        # resources are copied from `pyvis/templates/lib` into the `lib` directory next to the output file.
+        for cdn_resources in ['remote', 'local', 'in_line']:
+            output_dir = os.path.join(sys.argv[1], cdn_resources)
+            os.makedirs(output_dir)
+            os.chdir(output_dir)
+
+            network = Network(cdn_resources=cdn_resources)
+            network.add_node(1, label="a")
+            network.add_node(2, label="b")
+            network.add_edge(1, 2)
+            network.write_html("graph.html", notebook=False)
+
+            assert os.path.getsize("graph.html") > 0
+            if cdn_resources == 'local':
+                assert os.listdir("lib")
+    """, app_args=[str(tmp_path)])
