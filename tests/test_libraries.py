@@ -3847,5 +3847,5 @@ def test_pyfiglet(pyi_builder):
 def test_xnat(pyi_builder):
     pyi_builder.test_source("""
         # Importing `xnat` imports `xnat.convert_xsd`, which reads the source of `xnat/header.py` at import time.
-        import xnat  # noqa: F401
+        import xnat
 """)
