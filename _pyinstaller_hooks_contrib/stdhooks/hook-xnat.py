@@ -10,8 +10,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # ------------------------------------------------------------------
 
-from PyInstaller.utils.hooks import collect_data_files
-
 # `xnat.convert_xsd` reads the source of `xnat/header.py` at import time (it is used as a template for the generated
-# classes), so the file needs to be collected as a data file, in addition to being collected as a module.
-datas = collect_data_files('xnat', include_py_files=True, includes=['header.py'])
+# classes), so the module needs to be collected in source form. There is no explicit import of `xnat.header`, so it
+# also needs to be added to hidden imports.
+hiddenimports = ['xnat.header']
+module_collection_mode = {
+    'xnat.header': 'py',
+}
