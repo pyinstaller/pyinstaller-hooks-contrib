@@ -3841,3 +3841,11 @@ def test_pyfiglet(pyi_builder):
         assert pyfiglet.figlet_format("Hi", font="slant").strip()
         assert "standard" in pyfiglet.FigletFont.getFonts()
 """)
+
+
+@importorskip("xnat")
+def test_xnat(pyi_builder):
+    pyi_builder.test_source("""
+        # Importing `xnat` imports `xnat.convert_xsd`, which reads the source of `xnat/header.py` at import time.
+        import xnat
+""")
