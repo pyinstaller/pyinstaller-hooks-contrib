@@ -1,1 +1,1 @@
-Add hook for ``xnat`` to collect ``xnat/header.py`` as a data file, which is read by ``xnat.convert_xsd`` at import time.
+Add hook for ``xnat`` to collect ``xnat/header.py`` as a source .py file, which is read by ``xnat.convert_xsd`` at import time.
