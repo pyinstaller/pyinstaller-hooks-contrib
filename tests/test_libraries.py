@@ -3853,6 +3853,13 @@ def test_xnat(pyi_builder):
 
 @importorskip("pyvis")
 def test_pyvis(pyi_builder, tmp_path):
+    # Current version of pyvis attempts to create HTML file without specifying the encoding, which fails on
+    # Windows with: `'charmap' codec can't encode characters in position 263607-263621: character maps to <undefined>`.
+    # https://github.com/WestHealth/pyvis/blob/v0.3.2/pyvis/network.py#L526
+    # https://github.com/WestHealth/pyvis/blob/v0.3.2/pyvis/network.py#L529
+    # As a work-around, force UTF-8 mode in the test program.
+    pyi_args = ['--python-option', 'X utf8=1'] if is_win else []
+
     pyi_builder.test_source("""
         import os
         import sys
@@ -3875,4 +3882,4 @@ def test_pyvis(pyi_builder, tmp_path):
             assert os.path.getsize("graph.html") > 0
             if cdn_resources == 'local':
                 assert os.listdir("lib")
-    """, app_args=[str(tmp_path)])
+    """, pyi_args=pyi_args, app_args=[str(tmp_path)])
