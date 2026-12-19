@@ -1,0 +1,1 @@
+Add hook for ``holidays`` to collect its lazily imported country and financial market modules, and its holiday name translation files.
