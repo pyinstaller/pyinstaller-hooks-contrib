@@ -3897,3 +3897,15 @@ def test_libsvm(pyi_builder):
         labels, _, _ = svm_predict(y, x, model, '-q')
         assert labels == y
 """)
+
+
+@importorskip("holidays")
+def test_holidays(pyi_builder):
+    pyi_builder.test_source("""
+        import holidays
+
+        # Holiday name translations are `.mo` files in the `holidays/locale` directory, loaded via `gettext`.
+        kr_holidays = holidays.country_holidays('KR', years=2026, language='en_US')
+        assert kr_holidays['2026-03-01'] == 'Independence Movement Day'
+        assert holidays.DE(years=2026, language='en_US')['2026-12-25'] == 'Christmas Day'
+""")
