@@ -88,7 +88,7 @@ openpyxl==3.1.5
 openstacksdk==4.27.0; python_version >= "3.11"
 os-service-types==1.9.0; python_version >= "3.11"
 pandas==3.1.2; python_version >= "3.11"  # pyup: != 3.0.4  # yanked
-panel==1.11.2; python_version >= "3.12"
+panel==1.12.0; python_version >= "3.12"
 pandera==0.36.0; python_version >= "3.10"
 passlib==1.9.6; python_version >= "3.11"
 pendulum==3.3.0; python_version >= "3.10"
