@@ -78,7 +78,7 @@ mnemonic==0.21
 msoffcrypto-tool==6.1.2; python_version >= "3.11"
 narwhals==2.31.0; python_version >= "3.11"
 nest-asyncio==1.6.0
-netCDF4==1.7.5.1.post1; python_version >= "3.11"
+netCDF4==1.7.6; python_version >= "3.11"
 nicegui==4.2.0; python_version >= "3.11"
 # numba depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 numba==0.68.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
