@@ -253,7 +253,7 @@ sudachipy==0.7.0; python_version >= "3.10"
 sudachidict-core==20261015; python_version >= "3.10"
 sudachidict-small==20261015; python_version >= "3.10"
 sudachidict-full==20261015; python_version >= "3.10"
-wxPython==4.4.0; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.10"  # PyPI provides binary wheels for Windows and macOS
+wxPython==4.4.0; (sys_platform == "darwin" or sys_platform == "win32") and python_version >= "3.11"  # PyPI provides binary wheels for Windows and macOS
 laonlp==1.3.0; python_version >= "3.9"
 pythainlp==5.4.1; python_version >= "3.10"
 gmsh==5.0.0
