@@ -219,7 +219,8 @@ opencv-python==5.1.0.95
 # hydra-core 1.3.3 does not work with python 3.14...
 hydra-core==1.3.8; python_version < "3.14"
 spiceypy==8.4.0; python_version >= "3.10"
-exchangelib==5.6.1; python_version >= "3.10"
+# exchangelib depends on cryptography, which does not provide x86_64 macOS wheels anymore
+exchangelib==5.6.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 NBT==1.5.1
 minecraft-launcher-lib==8.0; python_version >= "3.10"
 scikit-learn==1.10.0; python_version >= "3.12"
