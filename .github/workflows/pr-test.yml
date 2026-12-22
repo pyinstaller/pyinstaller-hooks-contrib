@@ -197,6 +197,9 @@ jobs:
           # Install PyInstaller
           pip install ${{ matrix.pyinstaller }}
 
+      - name: List all pip-installed packages
+        run: pip freeze
+
       # PyTaskbar 0.1.0 does not ship TaskBarLib.tlb with its wheels anymore (in contrast
       # to earlier releases under the PyTaskbarProgress name); apparently users are supposed
       # to download it separately and copy it to their project's directory. Copying to the
