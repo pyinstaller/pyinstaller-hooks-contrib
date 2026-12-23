@@ -3954,3 +3954,12 @@ def test_cron_descriptor(pyi_builder):
         options.locale_code = 'de_DE'
         assert get_description('* * * * *', options) == 'Jede Minute'
     """)
+
+
+@importorskip("spellchecker")
+def test_pyspellchecker(pyi_builder):
+    pyi_builder.test_source("""
+        from spellchecker import SpellChecker
+
+        assert SpellChecker(language='en').correction('speling') == 'spelling'
+    """)
