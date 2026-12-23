@@ -3909,3 +3909,16 @@ def test_holidays(pyi_builder):
         assert kr_holidays['2026-03-01'] == 'Independence Movement Day'
         assert holidays.DE(years=2026, language='en_US')['2026-12-25'] == 'Christmas Day'
 """)
+
+
+@importorskip("netaddr")
+def test_netaddr(pyi_builder):
+    pyi_builder.test_source("""
+        import netaddr
+
+        # Reads netaddr/eui/oui.idx and netaddr/eui/oui.txt
+        assert netaddr.EUI('00-1B-77-49-54-FD').oui.registration().org == 'Intel Corporate'
+
+        # Reads the .xml files in netaddr/ip
+        assert netaddr.IPAddress('224.0.0.1').info['Multicast']
+    """)
