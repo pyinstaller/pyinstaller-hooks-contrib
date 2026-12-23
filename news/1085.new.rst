@@ -1,0 +1,1 @@
+Add hook for ``netaddr`` to collect its OUI/IAB registry and IANA address space data files.
