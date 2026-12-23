@@ -1,0 +1,1 @@
+Add hook for ``cron_descriptor`` to collect its translation files.

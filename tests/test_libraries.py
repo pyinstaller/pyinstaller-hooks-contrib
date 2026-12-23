@@ -3943,3 +3943,14 @@ def test_netaddr(pyi_builder):
         # Reads the .xml files in netaddr/ip
         assert netaddr.IPAddress('224.0.0.1').info['Multicast']
     """)
+
+
+@importorskip("cron_descriptor")
+def test_cron_descriptor(pyi_builder):
+    pyi_builder.test_source("""
+        from cron_descriptor import Options, get_description
+
+        options = Options()
+        options.locale_code = 'de_DE'
+        assert get_description('* * * * *', options) == 'Jede Minute'
+    """)
