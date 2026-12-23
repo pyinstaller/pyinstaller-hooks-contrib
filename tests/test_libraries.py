@@ -1851,6 +1851,27 @@ def test_mistune(pyi_builder):
     """)
 
 
+@importorskip('openapi_schema_validator')
+def test_openapi_schema_validator(pyi_builder):
+    pyi_builder.test_source("""
+        import openapi_schema_validator
+
+        openapi_schema_validator.validate('spam', {'type': 'string'})
+    """)
+
+
+@importorskip('openapi_spec_validator')
+def test_openapi_spec_validator(pyi_builder):
+    pyi_builder.test_source("""
+        import openapi_spec_validator
+
+        info = {'title': 'Spam', 'version': '1.0'}
+        openapi_spec_validator.validate({'swagger': '2.0', 'info': info, 'paths': {}})
+        openapi_spec_validator.validate({'openapi': '3.0.3', 'info': info, 'paths': {}})
+        openapi_spec_validator.validate({'openapi': '3.1.0', 'info': info, 'paths': {}})
+    """)
+
+
 @importorskip('jsonschema')
 def test_jsonschema(pyi_builder):
     pyi_builder.test_source("""
