@@ -239,6 +239,8 @@ mistune==3.4.0; python_version >= "3.10"
 netaddr==1.3.0
 pydantic==2.14.4; python_version >= "3.10"
 jsonschema==4.26.0; python_version >= "3.10"
+openapi-schema-validator==0.9.0; python_version >= "3.10"
+openapi-spec-validator==0.9.0; python_version >= "3.10"
 psutil==7.2.2
 litestar==2.25.0
 lingua-language-detector==2.2.0; python_version >= "3.12"
