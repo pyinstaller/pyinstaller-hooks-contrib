@@ -3963,3 +3963,19 @@ def test_pyspellchecker(pyi_builder):
 
         assert SpellChecker(language='en').correction('speling') == 'spelling'
     """)
+
+
+@importorskip("docxcompose")
+def test_docxcompose(pyi_builder):
+    pyi_builder.test_source("""
+        from docx import Document
+        from docxcompose.composer import Composer
+
+        document = Document()
+        document.add_paragraph('Second document')
+
+        # Reads docxcompose/templates/custom.xml
+        composer = Composer(Document())
+        composer.append(document)
+        assert [p.text for p in composer.doc.paragraphs] == ['Second document']
+    """)
