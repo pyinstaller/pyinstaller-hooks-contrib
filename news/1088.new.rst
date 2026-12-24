@@ -1,0 +1,1 @@
+Add hook for ``spellchecker`` to collect its word frequency lists.
