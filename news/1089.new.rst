@@ -1,0 +1,1 @@
+Add hook for ``docxcompose`` to collect its XML templates.
