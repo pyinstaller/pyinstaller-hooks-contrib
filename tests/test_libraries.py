@@ -3932,6 +3932,16 @@ def test_holidays(pyi_builder):
 """)
 
 
+@importorskip("dipy")
+def test_dipy(pyi_builder):
+    pyi_builder.test_source("""
+        # Reads sphere definitions from dipy/data/files at import time.
+        from dipy.data import get_sphere
+
+        assert get_sphere(name='repulsion100').vertices.shape == (100, 3)
+    """)
+
+
 @importorskip("netaddr")
 def test_netaddr(pyi_builder):
     pyi_builder.test_source("""

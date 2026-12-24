@@ -226,6 +226,7 @@ NBT==1.5.1
 minecraft-launcher-lib==8.0; python_version >= "3.10"
 scikit-learn==1.10.0; python_version >= "3.12"
 scikit-image==0.26.0; python_version >= "3.11"
+dipy==1.12.1; python_version >= "3.11"
 customtkinter==6.0.0
 fastmcp==4.2.10; python_version >= "3.11"
 fastparquet==2026.11.0; python_version >= "3.11"

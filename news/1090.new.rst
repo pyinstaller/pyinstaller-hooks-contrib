@@ -1,0 +1,1 @@
+Add hook for ``dipy`` to collect its data files and the modules imported by its Cython extensions.
