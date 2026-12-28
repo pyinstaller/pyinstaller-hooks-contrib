@@ -82,7 +82,7 @@ netCDF4==1.7.6; python_version >= "3.11"
 nicegui==4.2.0; python_version >= "3.11"
 # numba depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 numba==0.68.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
-numcodecs==0.17.1; python_version >= "3.12"
+numcodecs==0.18.0; python_version >= "3.12"
 Office365-REST-Python-Client==3.3.1; python_version >= "3.9"
 openpyxl==3.1.5
 # openstacksdk depends on cryptography, which does not provide x86_64 macOS wheels anymore
