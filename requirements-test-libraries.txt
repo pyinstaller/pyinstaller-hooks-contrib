@@ -69,7 +69,7 @@ litellm==1.115.1; python_version >= "3.10"
 pyfiglet==1.0.4; python_version >= "3.9"
 mariadb==1.1.15; sys_platform != "darwin" and python_version >= "3.11"
 marimo==0.26.1; python_version >= "3.11"
-markdown==3.11.4; python_version >= "3.11"
+markdown==3.11.5; python_version >= "3.11"
 # MetPy is no longer runable with PyInstaller since matplotlib made pillow a dependency. See #395.
 # MetPy==1.2.0
 # moviepy depends on imageio-ffmpeg, which does not provide binary wheels for arm64 macOS
