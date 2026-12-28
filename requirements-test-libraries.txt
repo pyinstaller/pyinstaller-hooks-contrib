@@ -38,7 +38,7 @@ ddgs==9.16.1; python_version >= "3.10"
 # discid requires libdiscid to be provided by the system.
 # We install it via apt-get and brew on ubuntu and macOS CI runners, respectively; on arm64, the Homebrew is
 # installed in /opt/homebrew/lib and does not seem to be visible to non-Homebrew python.
-discid==1.4.2; sys_platform != "win32" and sys_platform != "darwin" and python_version >= "3.10"
+discid==1.5.0; sys_platform != "win32" and sys_platform != "darwin" and python_version >= "3.10"
 dogpile.cache==1.5.0; python_version >= "3.10"
 duckdb==2.0.1; python_version >= "3.11"
 eccodes==2.51.0; python_version >= "3.10"
