@@ -286,7 +286,7 @@ opentelemetry-sdk==1.46.2; python_version >= "3.10"
 xarray==2026.12.0; python_version >= "3.12"
 tables==3.12.0; python_version >= "3.11"
 schwifty==2026.11.4; python_version >= "3.11"
-patool==4.1.0; python_version >= "3.12"
+patool==5.0.0; python_version >= "3.12"
 yapf==0.43.0
 xmlschema==4.3.2; python_version >= "3.10"
 xnat==0.8.1; python_version >= "3.9"
