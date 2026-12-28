@@ -8,8 +8,8 @@ backports.zoneinfo==0.2.1; python_version < "3.9"
 black==26.12.0; python_version >= "3.11"
 bokeh==3.10.2; python_version >= "3.12"
 boto==2.49.0
-boto3==1.45.5; python_version >= "3.10"
-botocore==1.45.5; python_version >= "3.10"
+boto3==1.45.8; python_version >= "3.10"
+botocore==1.45.8; python_version >= "3.10"
 branca==0.8.2
 cairocffi==1.7.1
 # On macOS, CairoSVG requires cairo installed via Homebrew; on arm64, the Homebrew is
@@ -19,7 +19,7 @@ cassandra-driver==3.30.1; python_version >= "3.10"
 capstone==5.0.9
 cf-units==3.3.1; sys_platform != "win32" and python_version >= "3.11"
 cftime==1.6.7; python_version >= "3.11"
-chardet==7.7.0; python_version >= "3.10"
+chardet==7.8.0; python_version >= "3.10"
 charset_normalizer==3.5.3; python_version >= "3.9"
 cloudpickle==3.1.3
 cloudscraper==1.2.71
@@ -38,7 +38,7 @@ ddgs==9.16.1; python_version >= "3.10"
 # discid requires libdiscid to be provided by the system.
 # We install it via apt-get and brew on ubuntu and macOS CI runners, respectively; on arm64, the Homebrew is
 # installed in /opt/homebrew/lib and does not seem to be visible to non-Homebrew python.
-discid==1.4.2; sys_platform != "win32" and sys_platform != "darwin" and python_version >= "3.10"
+discid==1.5.0; sys_platform != "win32" and sys_platform != "darwin" and python_version >= "3.10"
 dogpile.cache==1.5.0; python_version >= "3.10"
 duckdb==2.0.1; python_version >= "3.11"
 eccodes==2.51.0; python_version >= "3.10"
@@ -55,21 +55,21 @@ geopandas==1.2.1; sys_platform != "win32" and python_version >= "3.11"
 google-api-python-client==2.204.1; python_version >= "3.10"
 grapheme==0.6.0
 graphql-query==1.4.0
-python-gitlab==9.0.1; python_version >= "3.11"
+python-gitlab==9.1.0; python_version >= "3.11"
 h5py==3.16.0; python_version >= "3.10"
 humanize==4.17.0; python_version >= "3.11"
 imageio==2.39.0; python_version >= "3.11"
-iminuit==2.33.0; python_version >= "3.9"
+iminuit==2.34.0; python_version >= "3.10"
 iso639-lang==2.6.3; python_version >= "3.9"
 kaleido==1.5.2; python_version >= "3.9"
 keystoneauth1==5.20.0; python_version >= "3.11"
 langdetect==1.0.9
 magika==1.0.3; python_version >= "3.9"
-litellm==1.114.2; python_version >= "3.10"
+litellm==1.115.1; python_version >= "3.10"
 pyfiglet==1.0.4; python_version >= "3.9"
 mariadb==1.1.15; sys_platform != "darwin" and python_version >= "3.11"
 marimo==0.26.1; python_version >= "3.11"
-markdown==3.11.4; python_version >= "3.11"
+markdown==3.11.5; python_version >= "3.11"
 # MetPy is no longer runable with PyInstaller since matplotlib made pillow a dependency. See #395.
 # MetPy==1.2.0
 # moviepy depends on imageio-ffmpeg, which does not provide binary wheels for arm64 macOS
@@ -82,7 +82,7 @@ netCDF4==1.7.6; python_version >= "3.11"
 nicegui==4.2.0; python_version >= "3.11"
 # numba depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 numba==0.68.1; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
-numcodecs==0.17.1; python_version >= "3.12"
+numcodecs==0.18.0; python_version >= "3.12"
 Office365-REST-Python-Client==3.3.1; python_version >= "3.9"
 openpyxl==3.1.5
 # openstacksdk depends on cryptography, which does not provide x86_64 macOS wheels anymore
@@ -97,24 +97,24 @@ phonenumbers==9.0.46
 pingouin==0.7.0; python_version >= "3.11"
 pinyin==0.4.0
 platformdirs==4.16.0; python_version >= "3.11"
-plotly==7.2.0; python_version >= "3.10"
+plotly==7.3.0; python_version >= "3.10"
 plum-dispatch==2.11.0; python_version >= "3.10"
 procrastinate==3.12.0; python_version >= "3.11"
 publicsuffix2==2.20191221
 pycparser==3.12; python_version >= "3.11"
-pycryptodome==4.8.0; python_version >= "3.9"
+pycryptodome==4.8.1; python_version >= "3.9"
 pycryptodomex==3.24.2
 pydicom==3.0.2; python_version >= "3.10"
 pyecharts==2.1.0
 pyexcelerate==0.13.0
-pyexcel_ods==0.6.0
+pyexcel_ods==0.6.1
 pygraphviz==2.0.4; python_version >= "3.10"
 pylibmagic==0.5.0; sys_platform != "win32"
 pylint==4.2.1; python_version >= "3.11"
 pymeshlab==2025.7.post1; python_version >= "3.10"
 pymupdf==2.3; python_version >= "3.11" and (sys_platform != "darwin" or platform_machine == "arm64")
 pyogrio==0.13.0; python_version >= "3.10"
-pypdfium2==5.15.2
+pypdfium2==5.16.1
 pypemicro==0.1.11
 pyphen==0.19.0; python_version >= "3.11"
 pyppeteer==2.0.0
@@ -133,7 +133,6 @@ pytz==2026.6
 pyvista==0.49.3; python_version >= "3.10"
 pyvis==0.3.2
 pyzmq==27.3.0; python_version >= "3.9"
-PyQt5==5.15.11
 qtmodern==0.2.0
 rich==15.0.0; python_version >= "3.9"
 Rtree==1.4.1; python_version >= "3.9"
@@ -195,7 +194,7 @@ vtk==9.7.3; python_version >= "3.10"
 weasyprint==70.0; python_version >= "3.10" and sys_platform != "darwin"
 web3==8.0.0; python_version >= "3.10"
 websockets==17.4; python_version >= "3.11"
-zeep==5.0.0; python_version >= "3.11"
+zeep==5.0.1; python_version >= "3.11"
 pypsexec==0.4.0; python_version >= "3.11"
 mimesis==23.0.0; python_version >= "3.10"
 orjson==3.13.0; python_version >= "3.10"
@@ -227,7 +226,7 @@ minecraft-launcher-lib==8.0; python_version >= "3.10"
 scikit-learn==1.10.0; python_version >= "3.12"
 scikit-image==0.26.0; python_version >= "3.11"
 customtkinter==6.0.0
-fastmcp==4.2.10; python_version >= "3.11"
+fastmcp==4.2.11; python_version >= "3.11"
 fastparquet==2026.11.0; python_version >= "3.11"
 # librosa depends on numba, which in turn depends on up-to-date llvmlite, which stopped providing x86_64 wheels for macOS.
 librosa==1.1.0; python_version >= "3.13" and (sys_platform != "darwin" or platform_machine == "arm64")
@@ -237,7 +236,7 @@ sympy==1.14.0; python_version >= "3.9"
 xyzservices==2026.9.1
 mistune==3.4.0; python_version >= "3.10"
 netaddr==1.3.0
-cron-descriptor==2.3.22; python_version >= "3.10"
+cron-descriptor==2.3.27; python_version >= "3.10"
 pyspellchecker==0.9.1; python_version >= "3.10"
 docxcompose==2.2.0; python_version >= "3.10"
 pydantic==2.14.4; python_version >= "3.10"
@@ -281,12 +280,12 @@ eth-hash==0.8.0; python_version >= "3.10"
 apkutils==4.1.0; python_version >= "3.10" and (sys_platform != "darwin" or platform_machine == "arm64")
 pypylon==26.11; python_version >= "3.9"
 python-pptx==1.0.2
-comtypes==1.5.0; sys_platform == "win32" and python_version >= "3.9"
+comtypes==1.5.1; sys_platform == "win32" and python_version >= "3.10"
 opentelemetry-sdk==1.46.2; python_version >= "3.10"
 xarray==2026.12.0; python_version >= "3.12"
-tables==3.11.1; python_version >= "3.11"
+tables==3.12.0; python_version >= "3.11"
 schwifty==2026.11.4; python_version >= "3.11"
-patool==4.1.0; python_version >= "3.12"
+patool==5.0.0; python_version >= "3.12"
 yapf==0.43.0
 xmlschema==4.3.2; python_version >= "3.10"
 xnat==0.8.1; python_version >= "3.9"
@@ -295,7 +294,7 @@ toga==0.6.0; python_version >= "3.11"
 # numbers-parser depends on cryptography, which does not provide x86_64 macOS wheels anymore.
 numbers-parser==4.23.2; python_version >= "3.11" and (sys_platform != "darwin" or platform_machine == "arm64")
 fsspec==2026.9.0; python_version >= "3.10"
-zarr==3.4.2; python_version >= "3.12"
+zarr==3.5.0; python_version >= "3.12"
 intake==2.0.9; python_version >= "3.10"
 h3==4.5.1; python_version >= "3.10"
 selectolax==1.0.2; python_version >= "3.9"
