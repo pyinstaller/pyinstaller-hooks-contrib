@@ -1,0 +1,2 @@
+Update ``pymssql`` hook to fix compatibility with ``pymssql`` 2.6.0
+on some earlier python versions (e.g., python 3.10 on Windows).
